@@ -308,15 +308,19 @@
     });
 
     function openEnvelope() {
-        resetToTopAndSyncTimeline();
         const envelope = document.getElementById('envelope');
-        envelope.classList.add('open');
+        if (!envelope || envelope.classList.contains('open')) return;
+
+        resetToTopAndSyncTimeline();
+        requestAnimationFrame(() => {
+            envelope.classList.add('open');
+        });
         
         // Разрешить скролл после открытия письма
         setTimeout(() => {
             document.body.style.overflow = 'auto';
             envelope.style.display = 'none';
-        }, 1100);
+        }, 950);
     }
 
     function submitForm() {
