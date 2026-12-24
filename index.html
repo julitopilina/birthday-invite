@@ -188,32 +188,23 @@
             <a class="map-btn-pill" href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D0%BD%D0%B7%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%A1%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9%2C%2058%D0%90%2C%20%D0%BA%D0%B0%D1%84%D0%B5-%D0%B1%D0%B0%D1%80%20%D0%9B%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D0%B0" target="_blank" rel="noopener noreferrer">смотреть на карте</a>
         </div>
 
-        <div class="timing-paper-block">
-            <img src="png/IMG_6366.PNG" alt="" class="timing-paper-bg" aria-hidden="true">
-            <div class="timing-paper-content">
-                <h2 class="section-heading">Тайминг</h2>
-                <div class="timing-timeline">
-                    <div class="timing-row">
-                        <span class="timing-dot" aria-hidden="true"></span>
-                        <div class="timing-time-label">16:00</div>
-                        <div class="timing-desc">сбор гостей и welcome-фуршет</div>
-                    </div>
-                    <div class="timing-row">
-                        <span class="timing-dot" aria-hidden="true"></span>
-                        <div class="timing-time-label">16:30</div>
-                        <div class="timing-desc">фотосессия с фотографом</div>
-                    </div>
-                    <div class="timing-row">
-                        <span class="timing-dot" aria-hidden="true"></span>
-                        <div class="timing-time-label">17:00</div>
-                        <div class="timing-desc">праздничный ужин и программа</div>
-                    </div>
-                    <div class="timing-row">
-                        <span class="timing-dot" aria-hidden="true"></span>
-                        <div class="timing-time-label">20:30</div>
-                        <div class="timing-desc">праздничный торт</div>
-                    </div>
-                </div>
+        <h2 class="section-heading">Тайминг</h2>
+        <div class="timing-list">
+            <div class="timing-item">
+                <div class="timing-time">16:00</div>
+                <div class="timing-desc">сбор гостей и welcome-фуршет</div>
+            </div>
+            <div class="timing-item">
+                <div class="timing-time">16:30</div>
+                <div class="timing-desc">фотосессия с фотографом</div>
+            </div>
+            <div class="timing-item">
+                <div class="timing-time">17:00</div>
+                <div class="timing-desc">праздничный ужин и программа</div>
+            </div>
+            <div class="timing-item">
+                <div class="timing-time">20:30</div>
+                <div class="timing-desc">праздничный торт</div>
             </div>
         </div>
 
@@ -222,19 +213,19 @@
             <h2 class="section-heading">Пожелания</h2>
             <div class="wishes-list">
                 <div class="wish-item">
-                    <img src="img/wish_watch.svg" alt="Карманные часы" class="wish-icon">
+                    <img src="img/wish_watch.svg" alt="Карманные часы" class="wish-art-icon">
                     <p class="section-text small">
                         Говорят, пунктуальность украшает, а в 16:30 ещё и помогает попасть в объектив нашего фотографа. Очень жду вас к началу вечера.
                     </p>
                 </div>
                 <div class="wish-item">
-                    <img src="img/wish_glasses.svg" alt="Бокалы" class="wish-icon">
+                    <img src="img/wish_glasses.svg" alt="Бокалы" class="wish-art-icon">
                     <p class="section-text small">
                         Берите с собой отличное настроение.
                     </p>
                 </div>
                 <div class="wish-item">
-                    <img src="img/wish_cake.svg" alt="Праздничный торт" class="wish-icon">
+                    <img src="img/wish_cake.svg" alt="Праздничный торт" class="wish-art-icon">
                     <p class="section-text small">
                         Диеты и подсчёт калорий в этот вечер официально отменяются, особенно к выносу торта.
                     </p>
@@ -270,6 +261,50 @@
                 <button type="button" class="swatch swatch-white" data-color="Белый" aria-label="Белый">
                     <span class="swatch-tooltip">Белый</span>
                 </button>
+            </div>
+        </div>
+
+        <div class="rsvp-card" id="rsvp-card">
+            <h2 class="section-heading">Подтвердите присутствие</h2>
+            <p class="rsvp-subtitle">Буду рад получить ваш ответ до 10 февраля</p>
+
+            <form class="rsvp-form" id="rsvp-form" onsubmit="submitForm(event)">
+                <div class="rsvp-field">
+                    <label for="rsvp-name" class="rsvp-label">Имя и фамилия</label>
+                    <input type="text" id="rsvp-name" name="name" class="rsvp-input" placeholder="Например, Иван Петров" required>
+                </div>
+
+                <div class="rsvp-field">
+                    <span class="rsvp-label">Сможете ли вы прийти?</span>
+                    <div class="rsvp-options">
+                        <label class="rsvp-radio">
+                            <input type="radio" name="attendance" value="Приду" checked onchange="toggleGuestCounter()">
+                            <span>С удовольствием приду</span>
+                        </label>
+                        <label class="rsvp-radio">
+                            <input type="radio" name="attendance" value="Не смогу" onchange="toggleGuestCounter()">
+                            <span>К сожалению, не смогу</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="rsvp-field" id="rsvp-counter-field">
+                    <span class="rsvp-label">Количество гостей (включая вас)</span>
+                    <div class="rsvp-counter">
+                        <button type="button" class="rsvp-counter-btn" onclick="changeGuestCount(-1)" aria-label="Уменьшить количество гостей">−</button>
+                        <input type="number" id="rsvp-count" name="count" class="rsvp-counter-value" value="1" min="1" max="20" readonly>
+                        <button type="button" class="rsvp-counter-btn" onclick="changeGuestCount(1)" aria-label="Увеличить количество гостей">+</button>
+                    </div>
+                    <p class="rsvp-hint">Если вы придёте семьёй или с парой, укажите общее количество человек.</p>
+                </div>
+
+                <button type="submit" class="rsvp-submit-btn">отправить ответ</button>
+            </form>
+
+            <div class="rsvp-success" id="rsvp-success" hidden>
+                <div class="rsvp-success-icon" aria-hidden="true">✓</div>
+                <h3 class="rsvp-success-title">Спасибо!</h3>
+                <p class="rsvp-success-text" id="rsvp-success-text">Ваш ответ записан. Буду ждать встречи!</p>
             </div>
         </div>
 
@@ -327,8 +362,42 @@
         }, 950);
     }
 
-    function submitForm() {
-        alert("Спасибо! Ваш ответ записан.");
+    function toggleGuestCounter() {
+        const attendanceInput = document.querySelector('input[name="attendance"]:checked');
+        const counterField = document.getElementById('rsvp-counter-field');
+        if (!counterField || !attendanceInput) return;
+        counterField.hidden = attendanceInput.value !== 'Приду';
+    }
+
+    function changeGuestCount(delta) {
+        const countInput = document.getElementById('rsvp-count');
+        if (!countInput) return;
+        const current = parseInt(countInput.value, 10) || 1;
+        const next = Math.min(20, Math.max(1, current + delta));
+        countInput.value = next;
+    }
+
+    function submitForm(event) {
+        if (event) event.preventDefault();
+        const form = document.getElementById('rsvp-form');
+        const success = document.getElementById('rsvp-success');
+        const successText = document.getElementById('rsvp-success-text');
+        const nameInput = document.getElementById('rsvp-name');
+        const attendanceInput = document.querySelector('input[name="attendance"]:checked');
+
+        if (!form || !success) return;
+
+        const guestName = nameInput ? nameInput.value.trim() : '';
+        const isComing = !attendanceInput || attendanceInput.value === 'Приду';
+
+        if (successText) {
+            successText.textContent = isComing
+                ? `${guestName ? guestName + ', с' : 'С'}пасибо! Ваш ответ записан — буду рад видеть вас на юбилее!`
+                : `${guestName ? guestName + ', с' : 'С'}пасибо за ответ! Очень жаль, что не получится встретиться в этот день.`;
+        }
+
+        form.hidden = true;
+        success.hidden = false;
     }
 
     // Timeline scroll logic
