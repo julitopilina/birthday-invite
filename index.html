@@ -114,12 +114,10 @@
     <div class="panel new-details" id="panel-details">
         <div class="details-paper-grain" aria-hidden="true"></div>
         
-        <div class="open-envelope-block">
-            <div class="oe-back-flap" aria-hidden="true"></div>
-            <div class="oe-interior" aria-hidden="true"></div>
+        <div class="open-envelope-block" id="open-envelope-block">
+            <img src="png/open_envelope.png" alt="" class="oe-layer oe-back" aria-hidden="true">
 
-            <div class="oe-card">
-                <img src="png/66.png" alt="" class="oe-tape" aria-hidden="true">
+            <div class="oe-sliding-card">
                 <div class="oe-spark" aria-hidden="true">✦</div>
                 <h2 class="oe-heading">Дорогие друзья!</h2>
                 <p class="oe-text">
@@ -128,12 +126,10 @@
                 </p>
             </div>
 
-            <div class="oe-front-pocket-wrap" aria-hidden="true">
-                <div class="oe-front-pocket"></div>
-            </div>
+            <img src="png/open_envelope.png" alt="" class="oe-layer oe-front" aria-hidden="true">
         </div>
 
-        <!-- Calendar Component (February 2027 Full Month) -->
+        <!-- Calendar Component (February 2027 Full Month + Tag 18.png on 21) -->
         <div class="calendar-widget">
             <div class="cal-title">Февраль 2027</div>
             <div class="cal-weekdays">
@@ -192,23 +188,32 @@
             <a class="map-btn-pill" href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D0%BD%D0%B7%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%A1%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9%2C%2058%D0%90%2C%20%D0%BA%D0%B0%D1%84%D0%B5-%D0%B1%D0%B0%D1%80%20%D0%9B%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D0%B0" target="_blank" rel="noopener noreferrer">смотреть на карте</a>
         </div>
 
-        <h2 class="section-heading">Тайминг</h2>
-        <div class="timing-list">
-            <div class="timing-item">
-                <div class="timing-time">16:00</div>
-                <div class="timing-desc">сбор гостей и welcome-фуршет</div>
-            </div>
-            <div class="timing-item">
-                <div class="timing-time">16:30</div>
-                <div class="timing-desc">фотосессия с фотографом</div>
-            </div>
-            <div class="timing-item">
-                <div class="timing-time">17:00</div>
-                <div class="timing-desc">праздничный ужин и программа</div>
-            </div>
-            <div class="timing-item">
-                <div class="timing-time">20:30</div>
-                <div class="timing-desc">праздничный торт</div>
+        <div class="timing-paper-block">
+            <img src="png/IMG_6366.PNG" alt="" class="timing-paper-bg" aria-hidden="true">
+            <div class="timing-paper-content">
+                <h2 class="section-heading">Тайминг</h2>
+                <div class="timing-timeline">
+                    <div class="timing-row">
+                        <span class="timing-dot" aria-hidden="true"></span>
+                        <div class="timing-time-label">16:00</div>
+                        <div class="timing-desc">сбор гостей и welcome-фуршет</div>
+                    </div>
+                    <div class="timing-row">
+                        <span class="timing-dot" aria-hidden="true"></span>
+                        <div class="timing-time-label">16:30</div>
+                        <div class="timing-desc">фотосессия с фотографом</div>
+                    </div>
+                    <div class="timing-row">
+                        <span class="timing-dot" aria-hidden="true"></span>
+                        <div class="timing-time-label">17:00</div>
+                        <div class="timing-desc">праздничный ужин и программа</div>
+                    </div>
+                    <div class="timing-row">
+                        <span class="timing-dot" aria-hidden="true"></span>
+                        <div class="timing-time-label">20:30</div>
+                        <div class="timing-desc">праздничный торт</div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -266,7 +271,6 @@
                     <span class="swatch-tooltip">Белый</span>
                 </button>
             </div>
-            <div class="swatch-caption" id="swatch-caption">Нажмите на оттенок, чтобы увидеть название</div>
         </div>
 
         <div class="final-block">
@@ -366,7 +370,7 @@
             const rawNormalizedPos = progressDiff / (1 / 3); 
             
             // Плато - зона покоя для комфортного просмотра
-            const plateauSize = 0.2;
+            const plateauSize = 0.14;
             let normalizedPos = 0;
             
             if (rawNormalizedPos > 0) {
@@ -447,21 +451,42 @@
 
     window.addEventListener('scroll', updateTimeline);
 
+    // Hero & Open Envelope Reveal Animations on Scroll (IntersectionObserver)
+    document.addEventListener('DOMContentLoaded', () => {
+        const revealTargets = [
+            { el: document.getElementById('panel-hero'), threshold: 0.25 },
+            { el: document.getElementById('open-envelope-block'), threshold: 0.2 }
+        ];
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            revealTargets.forEach(({ el }) => {
+                if (el) observer.observe(el);
+            });
+        } else {
+            revealTargets.forEach(({ el }) => {
+                if (el) el.classList.add('is-visible');
+            });
+        }
+    });
+
     // Dress-code swatch hover/click interaction
     document.addEventListener('DOMContentLoaded', () => {
         const swatches = document.querySelectorAll('.dresscode-palette .swatch');
-        const caption = document.getElementById('swatch-caption');
-        if (!swatches.length || !caption) return;
+        if (!swatches.length) return;
 
         swatches.forEach((swatch) => {
-            const name = swatch.getAttribute('data-color');
             swatch.addEventListener('click', () => {
                 swatches.forEach((s) => s.classList.remove('active'));
                 swatch.classList.add('active');
-                caption.textContent = name;
-            });
-            swatch.addEventListener('mouseenter', () => {
-                caption.textContent = name;
             });
         });
     });
