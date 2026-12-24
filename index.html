@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Приглашение на юбилей</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -13,26 +13,48 @@
 
     <!-- Envelope Overlay -->
     <div class="envelope-overlay" id="envelope">
+        <div class="envelope-paper-grain" aria-hidden="true"></div>
+
+        <!-- Side Flaps -->
+        <div class="side-flap-wrapper left-flap-wrapper">
+            <div class="envelope-flap left-flap"></div>
+        </div>
+        <div class="side-flap-wrapper right-flap-wrapper">
+            <div class="envelope-flap right-flap"></div>
+        </div>
+
+        <!-- Bottom Flap -->
+        <div class="bottom-flap-wrapper">
+            <div class="envelope-flap bottom-flap">
+                <div class="envelope-deboss-frame bottom-frame" aria-hidden="true"></div>
+                <div class="envelope-details">
+                    <div class="detail-line">
+                        <span class="label">Для:</span>
+                        <span class="value">Родные и близкие</span>
+                    </div>
+                    <div class="detail-line">
+                        <span class="label">От:</span>
+                        <span class="value">Алексея</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Flap -->
         <div class="top-flap-wrapper">
             <div class="envelope-flap top-flap">
-                <h1 class="title">ВАМ ПРИШЛО<br><span class="cursive-title">Приглашение!</span></h1>
-            </div>
-        </div>
-        <div class="envelope-flap bottom-flap">
-            <div class="envelope-details">
-                <div class="detail-line">
-                    <span class="label">Для:</span>
-                    <span class="value cursive">Родные и близкие</span>
-                </div>
-                <div class="detail-line">
-                    <span class="label">От:</span>
-                    <span class="value cursive">Алексея</span>
+                <div class="envelope-deboss-frame top-frame" aria-hidden="true"></div>
+                <div class="title-block">
+                    <h1 class="title">ВАМ ПРИШЛО<br><span class="cursive-title">Приглашение!</span></h1>
                 </div>
             </div>
         </div>
-        <div class="wax-seal" id="seal" onclick="openEnvelope()">
-            <span>НАЖМИТЕ<br>СЮДА</span>
-        </div>
+
+        <!-- Wax Seal -->
+        <button type="button" class="wax-seal" id="seal" onclick="openEnvelope()" aria-label="Нажмите сюда, чтобы открыть приглашение">
+            <span class="seal-ring" aria-hidden="true"></span>
+            <span class="seal-text">НАЖМИТЕ<br>СЮДА</span>
+        </button>
     </div>
 
     <!-- Panel Timeline: Age Progression -->
@@ -58,91 +80,201 @@
                 <div class="timeline-bg placeholder-bg"></div>
                 <div class="timeline-number">40</div>
             </div>
+            <!-- Scroll Hint -->
+            <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+                <span class="scroll-hint-text">листайте вниз</span>
+                <span class="scroll-hint-arrow">↓</span>
+            </div>
         </div>
     </div>
 
-    <!-- Final Part: New Design Hero Screen -->
+    <!-- Final Part: New Design Hero Screen (3D Pearl Card on Unified Background) -->
     <div class="panel new-hero" id="panel-hero">
-        <div class="hero-bg"></div> <!-- Champagne glasses placeholder / gradient -->
-        <div class="hero-content">
-            <div class="hero-date">21 | 02 | 2027</div>
-            <h1 class="hero-title">ЮБИЛЕЙ</h1>
-            <h2 class="hero-subtitle">50 ЛЕТ</h2>
+        <div class="hero-paper-grain" aria-hidden="true"></div>
+
+        <div class="hero-cascade-front">
+            <div class="hero-content">
+                <div class="hero-name">АЛЕКСЕЮ</div>
+                <div class="hero-age-num">50</div>
+                <h1 class="hero-tagline">Отличный повод<br>собраться вместе!</h1>
+                <div class="hero-divider" aria-hidden="true"></div>
+                <p class="hero-invite-text">
+                    БУДУ ОЧЕНЬ РАД ВИДЕТЬ ВАС<br>
+                    НА ПРАЗДНОВАНИИ МОЕГО ЮБИЛЕЯ,<br>
+                    ДОРОГИЕ ДРУЗЬЯ И БЛИЗКИЕ!
+                </p>
+                <div class="hero-date-box">
+                    <div class="hero-date">21 · 02 · 2027</div>
+                </div>
+            </div>
         </div>
     </div>
 
     <!-- Final Part: New Design White Section -->
     <div class="panel new-details" id="panel-details">
+        <div class="details-paper-grain" aria-hidden="true"></div>
         
-        <h2 class="section-heading">Дорогие друзья!</h2>
-        <p class="section-text">
-            С радостью приглашаю вас<br>
-            на празднование моего юбилея!
-        </p>
+        <div class="open-envelope-block">
+            <div class="oe-back-flap" aria-hidden="true"></div>
+            <div class="oe-interior" aria-hidden="true"></div>
 
-        <!-- Calendar Component -->
+            <div class="oe-card">
+                <img src="png/66.png" alt="" class="oe-tape" aria-hidden="true">
+                <div class="oe-spark" aria-hidden="true">✦</div>
+                <h2 class="oe-heading">Дорогие друзья!</h2>
+                <p class="oe-text">
+                    Приглашаю вас на свой юбилей.<br>
+                    Цифра в паспорте серьёзная, но повод собраться отличный. Жду вас за одним столом, чтобы вкусно поужинать, посмеяться и хорошо провести время.
+                </p>
+            </div>
+
+            <div class="oe-front-pocket-wrap" aria-hidden="true">
+                <div class="oe-front-pocket"></div>
+            </div>
+        </div>
+
+        <!-- Calendar Component (February 2027 Full Month) -->
         <div class="calendar-widget">
-            <div class="cal-header">
-                <div>пятница</div>
-                <div>суббота</div>
-                <div>воскресенье</div>
+            <div class="cal-title">Февраль 2027</div>
+            <div class="cal-weekdays">
+                <div>пн</div>
+                <div>вт</div>
+                <div>ср</div>
+                <div>чт</div>
+                <div>пт</div>
+                <div>сб</div>
+                <div>вс</div>
             </div>
-            <div class="cal-days">
-                <div class="cal-day">
-                    <span class="day-num">19</span>
-                    <span class="month">февраля</span>
+            <div class="cal-grid">
+                <div class="cal-cell">1</div>
+                <div class="cal-cell">2</div>
+                <div class="cal-cell">3</div>
+                <div class="cal-cell">4</div>
+                <div class="cal-cell">5</div>
+                <div class="cal-cell">6</div>
+                <div class="cal-cell">7</div>
+                <div class="cal-cell">8</div>
+                <div class="cal-cell">9</div>
+                <div class="cal-cell">10</div>
+                <div class="cal-cell">11</div>
+                <div class="cal-cell">12</div>
+                <div class="cal-cell">13</div>
+                <div class="cal-cell">14</div>
+                <div class="cal-cell">15</div>
+                <div class="cal-cell">16</div>
+                <div class="cal-cell bday"><span>17</span></div>
+                <div class="cal-cell">18</div>
+                <div class="cal-cell">19</div>
+                <div class="cal-cell">20</div>
+                <div class="cal-cell active"><span>21</span></div>
+                <div class="cal-cell">22</div>
+                <div class="cal-cell">23</div>
+                <div class="cal-cell">24</div>
+                <div class="cal-cell">25</div>
+                <div class="cal-cell">26</div>
+                <div class="cal-cell">27</div>
+                <div class="cal-cell">28</div>
+            </div>
+            <div class="cal-legend">
+                <span><i class="legend-bday" aria-hidden="true"></i> 17 — день рождения</span>
+                <span class="legend-dot" aria-hidden="true">·</span>
+                <span><i class="legend-banquet" aria-hidden="true"></i> 21 — банкет</span>
+            </div>
+        </div>
+
+        <div class="location-block">
+            <img src="img/venue_sketch.svg" alt="" class="venue-sketch" aria-hidden="true">
+            <p class="location-subtitle">Место встречи</p>
+            <h2 class="location-title">КАФЕ-БАР «ЛЕГЕНДА»</h2>
+            <div class="location-address-box">
+                <p class="location-address">просп. Строителей, 58А, г. Пенза</p>
+            </div>
+            <a class="map-btn-pill" href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D0%BD%D0%B7%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%A1%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9%2C%2058%D0%90%2C%20%D0%BA%D0%B0%D1%84%D0%B5-%D0%B1%D0%B0%D1%80%20%D0%9B%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4%D0%B0" target="_blank" rel="noopener noreferrer">смотреть на карте</a>
+        </div>
+
+        <h2 class="section-heading">Тайминг</h2>
+        <div class="timing-list">
+            <div class="timing-item">
+                <div class="timing-time">16:00</div>
+                <div class="timing-desc">сбор гостей и welcome-фуршет</div>
+            </div>
+            <div class="timing-item">
+                <div class="timing-time">16:30</div>
+                <div class="timing-desc">фотосессия с фотографом</div>
+            </div>
+            <div class="timing-item">
+                <div class="timing-time">17:00</div>
+                <div class="timing-desc">праздничный ужин и программа</div>
+            </div>
+            <div class="timing-item">
+                <div class="timing-time">20:30</div>
+                <div class="timing-desc">праздничный торт</div>
+            </div>
+        </div>
+
+        <div class="wishes-paper-sheet">
+            <img src="png/66.png" alt="" class="sheet-tape" aria-hidden="true">
+            <h2 class="section-heading">Пожелания</h2>
+            <div class="wishes-list">
+                <div class="wish-item">
+                    <img src="img/wish_watch.svg" alt="Карманные часы" class="wish-icon">
+                    <p class="section-text small">
+                        Говорят, пунктуальность украшает, а в 16:30 ещё и помогает попасть в объектив нашего фотографа. Очень жду вас к началу вечера.
+                    </p>
                 </div>
-                <div class="cal-day">
-                    <span class="day-num">20</span>
-                    <span class="month">февраля</span>
+                <div class="wish-item">
+                    <img src="img/wish_glasses.svg" alt="Бокалы" class="wish-icon">
+                    <p class="section-text small">
+                        Берите с собой отличное настроение.
+                    </p>
                 </div>
-                <div class="cal-day active">
-                    <div class="circle-outline"></div>
-                    <span class="day-num">21</span>
-                    <span class="month">февраля</span>
+                <div class="wish-item">
+                    <img src="img/wish_cake.svg" alt="Праздничный торт" class="wish-icon">
+                    <p class="section-text small">
+                        Диеты и подсчёт калорий в этот вечер официально отменяются, особенно к выносу торта.
+                    </p>
                 </div>
             </div>
         </div>
 
-        <h2 class="section-heading">Место проведения</h2>
-        <p class="section-text">
-            Кафе-бар "Легенда",<br>
-            просп. Строителей, 58А, г. Пенза
-        </p>
-        
-        <!-- Image with offset shadow -->
-        <div class="image-with-shadow">
-            <div class="shadow-box"></div>
-            <img src="img/restaurant.jpg" alt="Ресторан">
+        <div class="dresscode-block">
+            <h2 class="section-heading">Дресс-код</h2>
+            <p class="section-text">
+                Праздничный стиль,<br>по возможности без total black.
+            </p>
+            <p class="dresscode-palette-title">Оттенки вечера для вдохновения:</p>
+            <div class="dresscode-palette" aria-label="Оттенки вечера для вдохновения">
+                <button type="button" class="swatch swatch-burgundy" data-color="Бордовый" aria-label="Бордовый">
+                    <span class="swatch-tooltip">Бордовый</span>
+                </button>
+                <button type="button" class="swatch swatch-red" data-color="Красный" aria-label="Красный">
+                    <span class="swatch-tooltip">Красный</span>
+                </button>
+                <button type="button" class="swatch swatch-navy" data-color="Тёмно-синий" aria-label="Тёмно-синий">
+                    <span class="swatch-tooltip">Тёмно-синий</span>
+                </button>
+                <button type="button" class="swatch swatch-emerald" data-color="Изумрудный" aria-label="Изумрудный">
+                    <span class="swatch-tooltip">Изумрудный</span>
+                </button>
+                <button type="button" class="swatch swatch-chocolate" data-color="Шоколадный" aria-label="Шоколадный">
+                    <span class="swatch-tooltip">Шоколадный</span>
+                </button>
+                <button type="button" class="swatch swatch-beige" data-color="Бежевый" aria-label="Бежевый">
+                    <span class="swatch-tooltip">Бежевый</span>
+                </button>
+                <button type="button" class="swatch swatch-white" data-color="Белый" aria-label="Белый">
+                    <span class="swatch-tooltip">Белый</span>
+                </button>
+            </div>
+            <div class="swatch-caption" id="swatch-caption">Нажмите на оттенок, чтобы увидеть название</div>
         </div>
 
-        <button class="map-btn">посмотреть на карте</button>
-
-        <h2 class="section-heading lowercase">сбор гостей<br>в 18:00</h2>
-
-        <h2 class="section-heading">Программа</h2>
-        <p class="section-text small">
-            За атмосферу и хорошее<br>настроение отвечает талантливый<br>ведущий Никита Данилов.
-        </p>
-        <p class="section-text small">
-            В программе вас ожидает<br>выступление кавер-группы "X-33",<br>которая подарит незабываемые<br>музыкальные моменты!
-        </p>
-
-        <div class="image-with-shadow band-image">
-            <div class="shadow-box"></div>
-            <div class="band-placeholder">Фото группы</div>
-        </div>
-
-        <h2 class="section-heading">Детали</h2>
-        <p class="section-text small">
-            Для желающих остаться на ночь<br>предусмотрены номера в гостинице<br>"Fillin", которые будут<br>забронированы за счет именинника.
-        </p>
-
-        <h2 class="section-heading">Жду встречи!</h2>
-        <p class="section-text italic">С уважением,<br>Алексей</p>
-
-        <div class="host-image">
-            <img src="img/man_whiskey.jpg" alt="Алексей">
+        <div class="final-block">
+            <div class="final-watermark" aria-hidden="true">50</div>
+            <div class="final-content">
+                <h2 class="section-heading">Жду встречи!</h2>
+                <p class="section-text italic">С уважением,<br>Алексей</p>
+            </div>
         </div>
 
     </div>
@@ -150,14 +282,33 @@
 </div>
 
 <script>
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+
+    function resetToTopAndSyncTimeline() {
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        updateTimeline();
+    }
+
     // Инициализация при загрузке
     document.addEventListener("DOMContentLoaded", () => {
         document.body.style.overflow = 'hidden'; // Запрещаем скролл до открытия
-        const firstStep = document.getElementById('step-10');
-        if (firstStep) firstStep.style.opacity = 1;
+        resetToTopAndSyncTimeline();
+    });
+
+    window.addEventListener("pageshow", () => {
+        const envelope = document.getElementById('envelope');
+        if (envelope && !envelope.classList.contains('open')) {
+            document.body.style.overflow = 'hidden';
+            resetToTopAndSyncTimeline();
+        }
     });
 
     function openEnvelope() {
+        resetToTopAndSyncTimeline();
         const envelope = document.getElementById('envelope');
         envelope.classList.add('open');
         
@@ -165,7 +316,7 @@
         setTimeout(() => {
             document.body.style.overflow = 'auto';
             envelope.style.display = 'none';
-        }, 1500);
+        }, 1100);
     }
 
     function submitForm() {
@@ -173,7 +324,7 @@
     }
 
     // Timeline scroll logic
-    window.addEventListener('scroll', () => {
+    function updateTimeline() {
         const timeline = document.getElementById('panel-timeline');
         if (!timeline) return;
         
@@ -189,6 +340,11 @@
             progress = 1;
         } else if (rect.top > 0) {
             progress = 0;
+        }
+
+        const scrollHint = document.getElementById('scroll-hint');
+        if (scrollHint) {
+            scrollHint.classList.toggle('hidden', progress >= 0.96);
         }
 
         const steps = [
@@ -282,6 +438,27 @@
                     numberElem.style.opacity = numOpacity < 0 ? 0 : numOpacity;
                 }
             }
+        });
+    }
+
+    window.addEventListener('scroll', updateTimeline);
+
+    // Dress-code swatch hover/click interaction
+    document.addEventListener('DOMContentLoaded', () => {
+        const swatches = document.querySelectorAll('.dresscode-palette .swatch');
+        const caption = document.getElementById('swatch-caption');
+        if (!swatches.length || !caption) return;
+
+        swatches.forEach((swatch) => {
+            const name = swatch.getAttribute('data-color');
+            swatch.addEventListener('click', () => {
+                swatches.forEach((s) => s.classList.remove('active'));
+                swatch.classList.add('active');
+                caption.textContent = name;
+            });
+            swatch.addEventListener('mouseenter', () => {
+                caption.textContent = name;
+            });
         });
     });
 </script>

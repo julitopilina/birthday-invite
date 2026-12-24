@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#7d6250" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Top bow & crown -->
+  <path d="M52 20 C52 12, 68 12, 68 20" stroke-width="1.8"/>
+  <rect x="55" y="20" width="10" height="7" rx="2"/>
+  <line x1="60" y1="27" x2="60" y2="32"/>
+  <!-- Outer & inner watch case -->
+  <circle cx="60" cy="68" r="36" stroke-width="1.8"/>
+  <circle cx="60" cy="68" r="30" stroke-width="1" stroke-dasharray="2 3"/>
+  <!-- Hour ticks -->
+  <line x1="60" y1="36" x2="60" y2="41"/>
+  <line x1="60" y1="95" x2="60" y2="100"/>
+  <line x1="28" y1="68" x2="33" y2="68"/>
+  <line x1="87" y1="68" x2="92" y2="68"/>
+  <!-- Hands showing 16:30 -->
+  <line x1="60" y1="68" x2="72" y2="78" stroke-width="2"/>
+  <line x1="60" y1="68" x2="60" y2="91" stroke-width="1.5"/>
+  <circle cx="60" cy="68" r="2.5" fill="#7d6250"/>
+  <!-- Subtle sparkle -->
+  <path d="M98 30 L100 35 L105 37 L100 39 L98 44 L96 39 L91 37 L96 35 Z" stroke-width="1"/>
+</svg>
+

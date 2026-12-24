@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#7d6250" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Candle & flame -->
+  <path d="M60 16 C64 22, 63 27, 60 28 C57 27, 56 22, 60 16 Z" stroke-width="1.4"/>
+  <rect x="57.5" y="30" width="5" height="14" rx="1"/>
+  <!-- Top tier -->
+  <rect x="40" y="44" width="40" height="20" rx="4"/>
+  <path d="M40 50 Q46 56 52 50 Q58 56 64 50 Q70 56 76 50 L80 50" stroke-width="1.2"/>
+  <!-- Bottom tier -->
+  <rect x="28" y="64" width="64" height="24" rx="5"/>
+  <path d="M28 71 Q36 78 44 71 Q52 78 60 71 Q68 78 76 71 Q84 78 92 71" stroke-width="1.2"/>
+  <!-- Cake stand -->
+  <line x1="20" y1="88" x2="100" y2="88" stroke-width="1.8"/>
+  <path d="M52 88 L50 100 L70 100 L68 88"/>
+  <line x1="42" y1="100" x2="78" y2="100" stroke-width="1.8"/>
+  <!-- Sparkles -->
+  <circle cx="34" cy="34" r="1.2" fill="#7d6250"/>
+  <circle cx="86" cy="36" r="1.2" fill="#7d6250"/>
+</svg>
+

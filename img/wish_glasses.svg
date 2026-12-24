@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#7d6250" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Left glass tilted -->
+  <g transform="rotate(-14 44 68)">
+    <path d="M28 36 L58 36 L55 72 C54 80, 32 80, 31 72 Z" stroke-width="1.7"/>
+    <path d="M30 56 Q43 52 56 56" stroke-width="1.2"/>
+    <rect x="36" y="60" width="9" height="9" rx="1.5" transform="rotate(12 40 64)" stroke-width="1"/>
+    <line x1="33" y1="75" x2="53" y2="75" stroke-width="1.2"/>
+  </g>
+  <!-- Right glass tilted -->
+  <g transform="rotate(14 76 68)">
+    <path d="M62 36 L92 36 L89 72 C88 80, 66 80, 65 72 Z" stroke-width="1.7"/>
+    <path d="M64 56 Q77 52 90 56" stroke-width="1.2"/>
+    <rect x="74" y="60" width="9" height="9" rx="1.5" transform="rotate(-10 78 64)" stroke-width="1"/>
+    <line x1="67" y1="75" x2="87" y2="75" stroke-width="1.2"/>
+  </g>
+  <!-- Clink sparkles above -->
+  <path d="M60 16 L60 24 M53 20 L57 25 M67 20 L63 25" stroke-width="1.4"/>
+  <path d="M60 88 L61.5 92 L65.5 93.5 L61.5 95 L60 99 L58.5 95 L54.5 93.5 L58.5 92 Z" stroke-width="1"/>
+</svg>
+

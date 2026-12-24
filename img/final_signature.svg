@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" fill="none" stroke="#7d6250" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Calligraphic flourish underline -->
+  <path d="M18 38 C42 22, 68 48, 90 32 C108 20, 128 42, 162 24" stroke-width="1.5"/>
+  <path d="M36 46 C64 36, 110 46, 142 34" stroke-width="1" opacity="0.75"/>
+  <!-- Small wax-style 50 crest in center -->
+  <circle cx="90" cy="34" r="14" fill="#dfd3c5" stroke="#7d6250" stroke-width="1.4"/>
+  <circle cx="90" cy="34" r="11" stroke="#fcfaf7" stroke-width="0.9" opacity="0.8"/>
+  <text x="90" y="38.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="600" fill="#5c4536" stroke="none">50</text>
+</svg>
+
