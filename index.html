@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Приглашение на юбилей</title>
+    <link rel="preload" as="image" href="img/Gemini_Generated_Image_ya60ffya60ffya60.jpg">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 </head>
@@ -522,16 +523,23 @@
             
             // Устанавливаем z-index, чтобы следующие слайды накладывались поверх
             step.style.zIndex = index + 10;
-            step.style.opacity = 1;
             
             const bgElem = step.querySelector('.timeline-bg');
             const numberElem = step.querySelector('.timeline-number');
             
             if (normalizedPos > 0) {
                 // Слайд ВЫЕЗЖАЕТ ПОВЕРХ (от 1.0 до 0.0)
-                let clipPercent = normalizedPos * 100;
+                let clipPercent = Math.min(100, Math.max(0, normalizedPos * 100));
                 step.style.clipPath = `inset(${clipPercent}% 0 0 0)`;
                 step.style.webkitClipPath = `inset(${clipPercent}% 0 0 0)`;
+
+                if (clipPercent >= 99.5) {
+                    step.style.opacity = 0;
+                    step.style.visibility = 'hidden';
+                } else {
+                    step.style.opacity = 1;
+                    step.style.visibility = 'visible';
+                }
                 
                 if (bgElem) {
                     const bgScale = 1.0 + (normalizedPos * 0.2); // Эффект прибытия (зум)
@@ -551,6 +559,8 @@
                 
             } else {
                 // Слайд В ЦЕНТРЕ ИЛИ УХОДИТ НАЗАД (от 0.0 до -1.0)
+                step.style.opacity = 1;
+                step.style.visibility = 'visible';
                 step.style.clipPath = `inset(0 0 0 0)`;
                 step.style.webkitClipPath = `inset(0 0 0 0)`;
                 
